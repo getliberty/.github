@@ -3,19 +3,20 @@
   <img width="100%" alt="Liberty" src="https://raw.githubusercontent.com/getliberty/.github/main/profile/banner-light.svg">
 </picture>
 
-## Keep Sanity Studio. Own your backend.
+[Liberty](https://github.com/getliberty/liberty) is a self-hosted backend for Sanity Studio, written in Rust on PostgreSQL 18. Your schemas, GROQ queries and `@sanity/client` code stay as they are. You point them at your own server:
 
-[**Liberty**](https://github.com/getliberty/liberty) is a self-hosted Content Lake built in Rust on PostgreSQL 18.
-Keep using Sanity Studio and `@sanity/client`, and run the API, database and assets on your own infrastructure.
+```ts
+// sanity.config.ts
+export default defineConfig({
+  projectId: "your-project",
+  dataset: "production",
+  apiHost: "https://api.example.com", // your Liberty server
+  // ...
+});
+```
 
-- **Keep your Studio.** Set `apiHost` to your Liberty server. No plugin needed.
-- **Query with GROQ.** Liberty passes all 10,578 cases of Sanity's open GROQ test suite.
-- **Know where your data is.** You choose where documents, assets and backups live.
+It passes all 10,578 cases in Sanity's public GROQ test suite. The [compatibility guide](https://github.com/getliberty/liberty/blob/main/docs/compatibility.md) lists what is covered and what is not. Liberty is still pre-release, so test the features you depend on before moving production data.
 
-**[Try it with Docker](https://github.com/getliberty/liberty#try-it-locally)** · [Compatibility](https://github.com/getliberty/liberty/blob/main/docs/compatibility.md) · [Deployment](https://github.com/getliberty/liberty/blob/main/deploy/README.md) · [Contributing](https://github.com/getliberty/liberty/blob/main/.github/CONTRIBUTING.md)
+[Run it with Docker](https://github.com/getliberty/liberty#try-it-locally) · [Deploy it](https://github.com/getliberty/liberty/blob/main/deploy/README.md) · [Contribute](https://github.com/getliberty/liberty/blob/main/.github/CONTRIBUTING.md) · [Report a vulnerability](https://github.com/getliberty/liberty/blob/main/.github/SECURITY.md) · [hello@getliberty.io](mailto:hello@getliberty.io)
 
-Liberty is pre-release: check the operations your application relies on before you move production data.
-
-Questions: [hello@getliberty.io](mailto:hello@getliberty.io) · Vulnerabilities: [report privately](https://github.com/getliberty/liberty/blob/main/.github/SECURITY.md)
-
-<sub>Liberty is an independent project. It is not affiliated with, endorsed by or sponsored by Sanity.</sub>
+<sub>Liberty is an independent project, not affiliated with or endorsed by Sanity.</sub>
